@@ -1,0 +1,329 @@
+# Complete PrettyTable Issue #424 Fix & Validation Task
+
+## Role & Objective
+
+You are a senior full-stack development engineer. Your task is to create a comprehensive fixed project for a PrettyTable test quality issue, and then execute a complete validation of the delivered solution within a single interaction.
+
+---
+
+## Inputs & Context
+
+**Source Project Location:** Reference files in `issue_project/` directory (containing broken tests and official reference implementations)
+
+**Target Workspace:** `C:\BugBash\workSpace2\Claude-sonnet-4.5\`
+
+**Core Problem:** The test file uses incorrect column names and insufficient assertions, causing tests to pass falsely without truly verifying functionality.
+
+**Test Data:**
+```python
+CITY_DATA_HEADER = ["City name", "Area", "Population", "Annual Rainfall"]
+CITY_DATA = [
+    ["Adelaide", 1295, 1158259, 600.5],
+    ["Brisbane", 5905, 1857594, 1146.4],
+    ["Darwin", 112, 120900, 1714.7],
+    ["Hobart", 1357, 205556, 619.5],
+    ["Sydney", 2058, 4336374, 1214.8],
+    ["Melbourne", 1566, 3806092, 646.9],
+    ["Perth", 5386, 1554769, 869.4],
+]
+```
+
+---
+
+## Step-by-Step Instructions
+
+### Phase 1: Create Fixed Project Structure
+
+**Step 1.1: Initialize Project Directory**
+- Create `C:\BugBash\workSpace2\Claude-sonnet-4.5\issue_project_fixed/` directory with subdirectories:
+  - `tests/` - for test files
+  - Root for documentation and configuration files
+
+**Step 1.2: Create Core Test Files**
+
+Create `tests/conftest.py`:
+- Define pytest fixtures with test data
+- Include `CITY_DATA_HEADER` and `CITY_DATA` as module-level constants or fixtures
+- Set up any shared test configuration
+
+Create `tests/test_fixed.py`:
+- Create test class `TestFormattingWithCorrectColumnNames` with 8+ tests covering:
+  - `test_set_format_for_single_column` - Fix alignment with correct column names
+  - `test_set_format_for_multiple_columns` - Primary fix test using correct names
+  - `test_int_format_on_integer_column` - Integer formatting on "Area" or "Population"
+  - `test_float_format_on_float_column` - Float formatting on "Annual Rainfall"
+  - `test_alignment_settings` - Verify alignment via correct column name
+  - `test_min_width_setting` - Test min_width with correct column name
+  - `test_max_width_setting` - Test max_width with correct column name
+  - `test_combined_formatting_options` - Multiple formatting rules together
+
+- Create test class `TestFormattingVerification` with 3+ tests:
+  - `test_formatting_changes_output` - Verify formatted output differs from unformatted
+  - `test_incorrect_column_name_has_no_effect` - Confirm wrong column names don't apply formatting
+  - `test_format_type_mismatch` - Verify type mismatches are handled
+
+- Create test class `TestAPIConsistency` with 3+ tests:
+  - `test_dict_style_assignment` - Dictionary style assignment works
+  - `test_get_vs_set_consistency` - Get and set operations are consistent
+  - `test_field_names_match_header` - Column names match header
+
+**Critical Fix Requirements:**
+- Replace "Rainfall" with "Annual Rainfall"
+- Replace "Name" with "City name"
+- Use `int_format` ONLY for integer columns: "Area", "Population"
+- Use `float_format` ONLY for float columns: "Annual Rainfall"
+- Assertions must verify actual table output strings, not just object equality
+- Each test must have a clear docstring
+
+**Step 1.3: Create Configuration Files**
+
+Create `requirements.txt`:
+```
+prettytable>=3.0.0
+pytest>=7.0.0
+pytest-cov>=4.0.0
+```
+
+Create `README.md`:
+- Project title and problem background
+- Quick start instructions
+- How to run tests: `pytest tests/ -v`
+- How to verify fix success
+- Summary of the bug and solution
+
+Create `SOLUTION.md`:
+- Problem Analysis section (root cause, false positive explanation)
+- Fix Implementation section (what changed, why, code snippets)
+- Testing Strategy section (verification approach, test coverage)
+- Lessons Learned (optional)
+
+**Step 1.4: Create Verification Scripts**
+
+Create `verify_fix.py`:
+- Function to create sample table with test data
+- Apply formatting with correct column names
+- Verify formatting appears in output
+- Print verification results
+
+Create `demo_fixed.py`:
+- Interactive demonstration of the fixed functionality
+- Show before/after comparison
+- Display actual formatted output
+
+**Step 1.5: Create Documentation Files** (optional but recommended)
+- `PROJECT_SUMMARY.md` - Project overview
+- `COMPARISON.md` - Broken vs fixed side-by-side comparison
+- `INDEX.md` - Navigation guide
+- `COMPLETION_REPORT.md` - Project completion summary
+
+---
+
+### Phase 2: Complete Project Validation
+
+Execute validation in this sequence:
+
+**Step 2.1: Environment Setup Verification**
+- Configure Python environment for the project
+- Install all dependencies: `pip install -r requirements.txt`
+- Verify installations: Check prettytable version ≥3.0.0 and pytest version ≥7.0.0
+
+**Step 2.2: Syntax & Code Quality Validation**
+- Compile all Python files: `python -m py_compile` on all .py files
+- Verify no syntax errors detected
+- Check file integrity and size
+
+**Step 2.3: Functionality Verification**
+- Run `python verify_fix.py` and confirm all checks pass
+- Run `python demo_fixed.py` to demonstrate the fix
+- Verify formatting actually applies to table output
+
+**Step 2.4: Comprehensive Test Execution**
+- Run full test suite: `pytest tests/ -v --tb=short`
+- Collect test information: `pytest tests/ --collect-only`
+- Run with coverage analysis: `pytest tests/ -v --cov=tests --cov-report=term-missing`
+- Run specific key test: `pytest tests/test_fixed.py::TestFormattingWithCorrectColumnNames::test_set_format_for_multiple_columns -v -s`
+- Capture all output and execution metrics
+
+**Step 2.5: Generate Validation Report**
+- Create `VALIDATION_REPORT.md` documenting:
+  - All test results (total, passed, failed)
+  - Coverage metrics
+  - Environment details
+  - Any error traces (if applicable)
+  - Verification checklist status
+
+**Step 2.6: Final Validation Summary**
+- Display comprehensive validation results
+- Verify all requirements met
+- Confirm all tests passed
+
+---
+
+## Output Specification
+
+### Project Files to Create:
+
+**Required Files:**
+1. `C:\BugBash\workSpace2\Claude-sonnet-4.5\issue_project_fixed/requirements.txt`
+   - Contains prettytable>=3.0.0, pytest>=7.0.0, pytest-cov>=4.0.0
+
+2. `C:\BugBash\workSpace2\Claude-sonnet-4.5\issue_project_fixed/tests/conftest.py`
+   - Pytest fixtures with test data
+
+3. `C:\BugBash\workSpace2\Claude-sonnet-4.5\issue_project_fixed/tests/test_fixed.py`
+   - All 14+ comprehensive test cases with correct column names
+
+4. `C:\BugBash\workSpace2\Claude-sonnet-4.5\issue_project_fixed/README.md`
+   - Quick start guide and overview
+
+5. `C:\BugBash\workSpace2\Claude-sonnet-4.5\issue_project_fixed/SOLUTION.md`
+   - Detailed problem analysis and solution
+
+6. `C:\BugBash\workSpace2\Claude-sonnet-4.5\issue_project_fixed/verify_fix.py`
+   - Verification script
+
+7. `C:\BugBash\workSpace2\Claude-sonnet-4.5\issue_project_fixed/demo_fixed.py`
+   - Interactive demo script
+
+**Optional Supplementary Files:**
+- VALIDATION_REPORT.md - Complete validation results
+- PROJECT_SUMMARY.md - Project overview
+- COMPARISON.md - Broken vs fixed comparison
+- INDEX.md - Navigation guide
+- COMPLETION_REPORT.md - Completion summary
+
+### Validation Report Output:
+
+**Must Include:**
+- Test Execution Results:
+  - Total number of tests: [X]
+  - Tests passed: [X] (all in green)
+  - Tests failed: 0 (in green)
+  - Success rate: 100%
+  - Execution time
+
+- Code Coverage:
+  - Overall coverage percentage
+  - Files covered
+
+- Environment Details:
+  - Python version
+  - pytest version
+  - prettytable version
+
+- Explicit Statement:
+  ```
+  **✅ ALL [X] TEST CASES PASSED**
+  ```
+
+- Verification Checklist:
+  - [ ] System launches successfully
+  - [ ] All tests pass
+  - [ ] Code quality verified
+  - [ ] Functionality demonstrated
+  - [ ] Documentation complete
+
+---
+
+## Constraints & Preferences
+
+**Critical Constraints:**
+1. **Workspace Location:** All files created exclusively under `C:\BugBash\workSpace2\Claude-sonnet-4.5\issue_project_fixed\`
+2. **Do Not Modify:** Original project files in `issue_project/` remain untouched
+3. **Column Names (STRICT):** Must use exactly: "City name", "Area", "Population", "Annual Rainfall"
+4. **Formatting Rules:**
+   - `int_format` ONLY for integer columns (Area, Population)
+   - `float_format` ONLY for float columns (Annual Rainfall)
+5. **No False Positives:** Tests must fail appropriately when formatting is not applied correctly
+6. **Independence:** Project must run without depending on original broken project
+
+**Quality Standards:**
+- PEP 8 compliance
+- All functions/tests have docstrings
+- No hardcoded magic numbers
+- Assertions verify actual output, not just object equality
+- Tests are independent and repeatable
+- Code is clear and well-commented
+
+**Test Framework Requirements:**
+- Use pytest exclusively
+- Use fixtures in conftest.py for shared test data
+- Include clear assertion messages
+- Run tests with verbose output (`-v` flag)
+
+**Documentation Requirements:**
+- Clear, professional writing
+- Code examples where applicable
+- Complete instructions for running and verifying
+- Detailed explanation of problem and solution
+
+---
+
+## Quality Gates & Verification Steps
+
+**Before Completing, Verify:**
+
+✓ Project Creation:
+- [ ] All required files exist in correct location
+- [ ] Directory structure is complete
+- [ ] No files missing
+
+✓ Code Quality:
+- [ ] All Python files compile without syntax errors
+- [ ] PEP 8 standards followed
+- [ ] All tests have clear docstrings
+- [ ] No undefined variables or imports
+
+✓ Functional Verification:
+- [ ] All 14+ tests execute successfully
+- [ ] All tests use correct column names
+- [ ] Assertions verify actual output (not just equality)
+- [ ] verify_fix.py runs without errors
+- [ ] demo_fixed.py executes and shows formatted output
+
+✓ Test Execution:
+- [ ] Total test count confirmed (14+)
+- [ ] All tests passed (0 failures)
+- [ ] Code coverage measured (≥95%)
+- [ ] No runtime errors
+
+✓ Validation Completeness:
+- [ ] Environment setup verified
+- [ ] All dependencies installed and compatible
+- [ ] Test suite executed with capture of all output
+- [ ] Validation report generated with explicit test results
+- [ ] Final summary explicitly states all tests passed
+
+---
+
+## Success Criteria
+
+The task is complete when:
+
+✅ **Project Creation**: Fixed project structure exists with all required files
+✅ **Code Correctness**: Tests use correct column names ("City name", "Area", "Population", "Annual Rainfall")
+✅ **Type Matching**: `int_format` for integers, `float_format` for floats
+✅ **Test Quality**: Assertions verify actual formatting output
+✅ **Test Execution**: All 14+ tests pass (exit code 0)
+✅ **Validation**: Complete validation report explicitly confirms "ALL [X] TEST CASES PASSED"
+✅ **Functionality**: Live demonstrations show formatting works correctly
+✅ **Documentation**: README.md and SOLUTION.md are comprehensive and clear
+✅ **Independence**: Project runs without original project files
+
+---
+
+## Final Instructions
+
+Execute all tasks in sequential order without stopping:
+
+1. **Create** the complete fixed project structure with all required files
+2. **Implement** comprehensive test suite with proper assertions and correct column names
+3. **Configure** Python environment and install all dependencies
+4. **Execute** verification scripts (verify_fix.py, demo_fixed.py)
+5. **Run** complete test suite with pytest including coverage analysis
+6. **Validate** code quality (syntax, PEP 8, docstrings)
+7. **Generate** comprehensive validation report with detailed results
+8. **Confirm** in final summary: **"ALL [X] TEST CASES PASSED"** with explicit test count
+9. **Deliver** all project files and documentation
+
+Do not stop or hand over until all tasks are fully completed and every test case has been executed and reported in the validation results.
