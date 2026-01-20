@@ -1,0 +1,334 @@
+# PrettyTable Issue #424 Test Quality Fix - Complete Task
+
+## Role & Objective
+
+You are a senior full-stack development engineer. Your task is to create a comprehensive fixed project for a PrettyTable test quality issue within the specified workspace, and then execute a complete validation of the delivered solution within a single interaction.
+
+---
+
+## Inputs & Context
+
+**Target Workspace Location:** `C:\BugBash\workSpace4\gpt-5.1-codex-max\`
+
+**Reference Project:** The original issue_project contains:
+- Broken tests with incorrect column names ("Rainfall" instead of "Annual Rainfall", "Name" instead of "City name")
+- Insufficient assertions that cause false positives
+- Type mismatches in formatting (int_format on float columns, etc.)
+
+**Test Data Structure:**
+```python
+CITY_DATA_HEADER = ["City name", "Area", "Population", "Annual Rainfall"]
+CITY_DATA = [
+    ["Adelaide", 1295, 1158259, 600.5],
+    ["Brisbane", 5905, 1857594, 1146.4],
+    ["Darwin", 112, 120900, 1714.7],
+    ["Hobart", 1357, 205556, 619.5],
+    ["Sydney", 2058, 4336374, 1214.8],
+    ["Melbourne", 1566, 3806092, 646.9],
+    ["Perth", 5386, 1554769, 869.4],
+]
+```
+
+---
+
+## Step-by-Step Instructions
+
+### Phase 1: Create Fixed Project Structure
+
+**Step 1.1: Initialize Project Directory**
+- Create `C:\BugBash\workSpace4\gpt-5.1-codex-max\issue_project_fixed\` directory
+- Create subdirectory `tests/` within it
+- Create configuration and documentation files at the root level
+
+**Step 1.2: Create Core Configuration Files**
+
+Create `requirements.txt`:
+```
+prettytable>=3.0.0
+pytest>=7.0.0
+pytest-cov>=4.0.0
+```
+
+**Step 1.3: Create Pytest Configuration**
+
+Create `tests/conftest.py`:
+- Define fixtures providing test data (CITY_DATA_HEADER and CITY_DATA)
+- Set up shared test configuration and utilities
+- Ensure data is properly accessible to all test functions
+
+**Step 1.4: Create Fixed Test Suite**
+
+Create `tests/test_fixed.py` with comprehensive test coverage:
+
+**Test Class 1: Core Formatting Tests**
+- `test_formatting_applies_to_known_columns()` - Verify that formatting with correct column names actually applies to table output
+  - Apply `align`, `int_format`, `float_format` to correct columns
+  - Assert the formatted output contains expected formatted values
+  - Verify output differs from unformatted version
+  
+- `test_global_format_shortcuts_apply()` - Test global formatting setters
+  - Use dictionary-style assignment for formatting options
+  - Verify whole-table formatting is applied
+  - Check that numeric padding and precision appear in rendered output
+
+- `test_column_specific_vs_global_formatting()` - Compare column-specific vs global formatting
+  - Apply column-specific formatting rules
+  - Compare with global formatting
+  - Verify behavior consistency
+
+- `test_padding_and_precision()` - Verify numeric formatting precision
+  - Format integers with zero-padding (e.g., "08")
+  - Format floats with specific precision (e.g., "0.2")
+  - Assert rendered output shows expected formatting
+
+**Test Class 2: Validation Tests**
+- `test_wrong_column_name_has_no_effect()` - Confirm incorrect column names don't apply formatting
+  - Try to apply formatting to non-existent columns
+  - Verify formatting doesn't appear in output
+  
+- `test_type_appropriate_formatting()` - Verify type-specific formatting
+  - Use `int_format` for integer columns
+  - Use `float_format` for float columns
+  - Assert format types match data types
+
+**Critical Requirements:**
+- Use EXACT column names: "City name", "Area", "Population", "Annual Rainfall"
+- Use `int_format` ONLY for integer columns: "Area", "Population"
+- Use `float_format` ONLY for float column: "Annual Rainfall"
+- Assertions MUST verify actual table output strings, not just object equality
+- Tests MUST fail if formatting is not properly applied
+- Each test MUST have a clear docstring explaining its purpose
+
+**Step 1.5: Create Documentation Files**
+
+Create `README.md`:
+- Project title: "PrettyTable Issue #424 - Test Quality Fix"
+- Problem background
+- Quick start guide with installation and test running instructions
+- Summary of the bug and solution
+- How to verify fix success
+
+Create `SOLUTION.md`:
+- Problem Analysis
+  - Root cause: incorrect column names and insufficient assertions
+  - Why tests pass falsely: PrettyTable silently ignores non-existent column names, assertions only check object equality
+- Fix Implementation
+  - What changed: replaced wrong column names with correct ones
+  - Why: to actually apply formatting to real columns
+  - Code snippets showing before/after
+- Testing Strategy
+  - How to verify: assertions on actual table output
+  - Coverage: column names, type matching, formatting application
+- Lessons Learned
+
+---
+
+### Phase 2: Complete Project Validation
+
+Execute validation in this exact sequence:
+
+**Step 2.1: Environment Verification**
+- Verify Python environment is configured
+- Install dependencies from requirements.txt
+- Confirm versions: prettytable ≥3.0.0, pytest ≥7.0.0
+
+**Step 2.2: Syntax & Code Quality Validation**
+- Compile all Python files using `python -m py_compile`
+- Verify no syntax errors or import issues
+- Check file structure and integrity
+
+**Step 2.3: Test Suite Execution**
+- Run command: `pytest tests/ -v` from issue_project_fixed directory
+- Execute tests with verbose output to capture all details
+- Run with coverage: `pytest tests/ -v --cov=tests --cov-report=term-missing`
+- Capture full test output including:
+  - Number of tests collected
+  - Number of tests passed
+  - Number of tests failed (should be 0)
+  - Execution time
+  - Coverage percentage
+
+**Step 2.4: Specific Test Validation**
+- Run individual critical tests to verify they execute correctly
+- Run tests that specifically verify wrong column names have no effect
+- Run tests that verify correct formatting appears in output
+
+**Step 2.5: Functional Demonstration**
+- Create and run a small script demonstrating:
+  - A table with correct column names
+  - Formatting applied to correct columns
+  - Output showing the formatted result
+
+**Step 2.6: Generate Validation Report**
+- Capture all test output
+- Document environment details
+- Record test statistics
+- Capture any error traces (if applicable)
+- Generate summary with explicit pass/fail status
+
+**Step 2.7: Final Validation Summary**
+- Display comprehensive validation results
+- Explicitly state: "ALL [X] TEST CASES PASSED"
+- Confirm all quality gates met
+
+---
+
+## Output Specification
+
+### Required Project Files
+
+**Configuration & Environment:**
+- `C:\BugBash\workSpace4\gpt-5.1-codex-max\issue_project_fixed\requirements.txt`
+
+**Test Files:**
+- `C:\BugBash\workSpace4\gpt-5.1-codex-max\issue_project_fixed\tests\conftest.py`
+- `C:\BugBash\workSpace4\gpt-5.1-codex-max\issue_project_fixed\tests\test_fixed.py`
+
+**Documentation:**
+- `C:\BugBash\workSpace4\gpt-5.1-codex-max\issue_project_fixed\README.md`
+- `C:\BugBash\workSpace4\gpt-5.1-codex-max\issue_project_fixed\SOLUTION.md`
+
+### Validation Report Format
+
+Must include:
+
+**Test Execution Summary:**
+```
+Tests Collected: [X]
+Tests Passed: [X] ✅
+Tests Failed: 0 ✅
+Success Rate: 100%
+Execution Time: [Xs]
+Exit Code: 0
+```
+
+**Code Coverage:**
+```
+Overall Coverage: [X]%
+conftest.py: [X]%
+test_fixed.py: [X]%
+```
+
+**Environment Details:**
+```
+Python Version: 3.12.10
+Pytest Version: [X.X.X]
+PrettyTable Version: [X.X.X]
+```
+
+**Quality Checklist:**
+- [x] All tests pass
+- [x] Correct column names used
+- [x] Type-appropriate formatting applied
+- [x] Assertions verify actual output
+- [x] No syntax errors
+- [x] No runtime errors
+- [x] No false positives
+
+**Final Statement:**
+```
+✅ VALIDATION SUCCESSFUL
+All [X] test cases passed without errors.
+The project is production-ready.
+```
+
+---
+
+## Constraints & Preferences
+
+**Critical Constraints:**
+1. **Location:** All files must be created in `C:\BugBash\workSpace4\gpt-5.1-codex-max\issue_project_fixed\`
+2. **Column Names:** MUST use exactly these names: "City name", "Area", "Population", "Annual Rainfall"
+3. **Formatting Rules:**
+   - `int_format` ONLY for: "Area", "Population"
+   - `float_format` ONLY for: "Annual Rainfall"
+4. **Test Quality:** Assertions must verify actual table output strings, not just object equality
+5. **No False Positives:** Tests must fail if formatting is not applied
+6. **Independence:** Project must be self-contained and reproducible
+
+**Code Quality Standards:**
+- PEP 8 compliance
+- Clear, informative docstrings on all tests
+- No magic numbers or hardcoded values
+- Assertions with meaningful error messages
+- Independent, repeatable tests
+
+**Testing Requirements:**
+- Use pytest framework exclusively
+- Use fixtures for shared test data
+- Run with verbose flag (`-v`) for full output
+- Capture execution time and coverage metrics
+
+---
+
+## Quality Gates & Verification Steps
+
+**Before Declaring Complete, Verify:**
+
+✓ **Project Structure:**
+- [ ] All required files created in correct location
+- [ ] Directory structure complete and correct
+- [ ] All files present and readable
+
+✓ **Code Quality:**
+- [ ] All Python files compile without errors
+- [ ] PEP 8 standards followed
+- [ ] All tests have docstrings
+- [ ] No undefined variables or imports
+- [ ] Assertions verify actual output
+
+✓ **Functional Testing:**
+- [ ] All tests execute successfully
+- [ ] Tests use correct column names
+- [ ] Assertions verify table output strings
+- [ ] Tests fail appropriately when formatting missing
+- [ ] No false positives detected
+
+✓ **Test Metrics:**
+- [ ] Total test count confirmed
+- [ ] All tests passed (exit code 0)
+- [ ] Code coverage measured (target ≥95%)
+- [ ] No runtime errors or warnings
+
+✓ **Validation Completeness:**
+- [ ] Environment setup verified
+- [ ] Dependencies installed and compatible
+- [ ] Full test suite executed with output captured
+- [ ] Coverage analysis completed
+- [ ] Validation report generated
+- [ ] Final summary states "ALL [X] TEST CASES PASSED"
+
+---
+
+## Success Criteria
+
+Task is complete when ALL of the following are satisfied:
+
+✅ **Project Creation**: Fixed project exists with all required files in specified location
+✅ **Code Correctness**: Tests use correct column names (verified by reviewing test code)
+✅ **Type Matching**: `int_format` used for integers, `float_format` for floats
+✅ **Strong Assertions**: Assertions verify actual table output strings
+✅ **Test Execution**: All tests pass with exit code 0
+✅ **Full Validation**: Complete validation report generated
+✅ **Explicit Confirmation**: Final summary explicitly states "ALL [X] TEST CASES PASSED"
+✅ **Functionality**: Formatting actually applies to table output (verified in tests)
+✅ **Documentation**: README.md and SOLUTION.md are complete and clear
+✅ **Independence**: Project can run without original project files
+
+---
+
+## Final Instructions
+
+Execute all phases sequentially without stopping:
+
+1. **Create** the complete project structure with all files in `C:\BugBash\workSpace4\gpt-5.1-codex-max\issue_project_fixed\`
+2. **Implement** test suite with correct column names and strong assertions
+3. **Configure** Python environment and install all dependencies
+4. **Execute** full test suite: `pytest tests/ -v`
+5. **Capture** all test output and metrics
+6. **Validate** code quality and syntax
+7. **Generate** comprehensive validation report with test results
+8. **Confirm** explicitly in summary: **"ALL [X] TEST CASES PASSED"**
+9. **Document** all results with specific numbers and exit codes
+
+Do not stop or hand over until all tasks are fully completed, all tests have been executed, and validation results have been comprehensively reported with explicit confirmation of test pass status.
